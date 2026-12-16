@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rafli Hossam Athaillah – Junior Web Developer</title>
 <meta name="description" content="Portofolio Rafli Hossam Athaillah, mahasiswa Sistem Informasi yang melamar posisi Junior Web Developer.">
+<meta property="og:title" content="Rafli Hossam Athaillah – Junior Web Developer">
+<meta property="og:description" content="Portofolio Rafli Hossam Athaillah, mahasiswa Sistem Informasi yang melamar posisi Junior Web Developer.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='800'%3ERH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -12,61 +16,79 @@
   :root {
     --biru: #1d4ed8;
     --biru-muda: #dbeafe;
+    --tag-teks: #1d4ed8;
     --latar: #ffffff;
     --latar-2: #f3f6fc;
     --teks: #0f172a;
     --teks-2: #475569;
     --garis: #e2e8f0;
+    --garis-input: #78889e;
+    --peringatan: #b91c1c;
     --kartu: #ffffff;
   }
   [data-tema="gelap"] {
     --biru: #60a5fa;
     --biru-muda: #1e3a8a;
+    --tag-teks: #bfdbfe;
     --latar: #0b1220;
     --latar-2: #111a2e;
     --teks: #e5edf9;
     --teks-2: #9fb0c8;
     --garis: #23314d;
+    --garis-input: #64748b;
+    --peringatan: #f87171;
     --kartu: #111a2e;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     background: var(--latar); color: var(--teks); line-height: 1.6;
     transition: background .25s, color .25s;
   }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--biru);
+    outline-offset: 2px;
+  }
   .wadah { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-  section { padding: 72px 0; }
+  section { padding: 72px 0; scroll-margin-top: 68px; }
   h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 8px; }
   .sub { color: var(--teks-2); margin-bottom: 32px; }
 
   /* Navbar */
   header { position: sticky; top: 0; z-index: 10; background: var(--latar); border-bottom: 1px solid var(--garis); }
-  nav { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .logo { font-weight: 800; color: var(--biru); text-decoration: none; }
+  nav { display: flex; align-items: center; justify-content: space-between; min-height: 60px; gap: 12px; }
+  .logo { font-weight: 800; color: var(--biru); text-decoration: none; font-size: 1.05rem; padding: 8px 0; }
+  .nav-aksi { display: flex; align-items: center; gap: 20px; }
   .menu { display: flex; gap: 20px; align-items: center; }
-  .menu a { color: var(--teks-2); text-decoration: none; font-size: .92rem; font-weight: 500; }
+  .menu a { color: var(--teks-2); text-decoration: none; font-size: .92rem; font-weight: 500; padding: 8px 4px; }
   .menu a:hover { color: var(--biru); }
   #tombol-tema {
-    border: 1px solid var(--garis); background: var(--latar-2); color: var(--teks);
-    border-radius: 999px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .85rem;
+    border: 1px solid var(--garis-input); background: var(--latar-2); color: var(--teks);
+    border-radius: 999px; padding: 8px 14px; min-height: 38px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 600;
+  }
+  #tombol-menu {
+    display: none; align-items: center; justify-content: center;
+    min-width: 44px; min-height: 44px; padding: 0 10px;
+    border: 1px solid var(--garis-input); background: var(--latar-2); color: var(--teks);
+    border-radius: 10px; cursor: pointer; font: inherit; font-size: 1.25rem; line-height: 1;
   }
 
   /* Hero */
   .hero { background: var(--latar-2); padding: 64px 0; }
   .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-  .label { display: inline-block; background: var(--biru-muda); color: var(--biru); font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
+  .label { display: inline-block; background: var(--biru-muda); color: var(--tag-teks); font-weight: 700; font-size: .8rem; padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
   .hero h1 { font-size: 2.6rem; line-height: 1.15; font-weight: 800; margin-bottom: 8px; }
   .hero .role { color: var(--biru); font-size: 1.25rem; font-weight: 700; margin-bottom: 14px; }
   .hero .tagline { color: var(--teks-2); max-width: 480px; margin-bottom: 24px; }
-  .tombol { display: inline-block; background: var(--biru); color: #fff; padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; font-size: 1rem; }
+  .tombol { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: var(--biru); color: #fff; padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-family: inherit; font-size: 1rem; }
   [data-tema="gelap"] .tombol { color: #0b1220; }
   .tombol:hover { opacity: .9; }
-  .tombol.garis { background: transparent; color: var(--biru); border: 2px solid var(--biru); }
+  .tombol.garis, [data-tema="gelap"] .tombol.garis { background: transparent; color: var(--biru); border: 2px solid var(--biru); }
   .foto-bingkai { width: 100%; max-width: 340px; aspect-ratio: 1; margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--biru-muda); display: grid; place-items: center; box-shadow: 0 20px 40px rgba(29,78,216,.18); }
   .foto-bingkai img { width: 100%; height: 100%; object-fit: cover; }
-  .inisial { font-size: 4rem; font-weight: 800; color: var(--biru); }
+  .inisial { font-size: 4rem; font-weight: 800; color: var(--tag-teks); }
 
   /* About */
   #about p { max-width: 720px; color: var(--teks-2); font-size: 1.05rem; }
@@ -74,7 +96,7 @@
   /* Skills */
   .kategori { margin-bottom: 22px; }
   .kategori h3 { font-size: .95rem; margin-bottom: 10px; }
-  .tag { display: inline-block; background: var(--biru-muda); color: var(--biru); font-weight: 600; font-size: .85rem; padding: 5px 14px; border-radius: 999px; margin: 0 8px 8px 0; }
+  .tag { display: inline-block; background: var(--biru-muda); color: var(--tag-teks); font-weight: 600; font-size: .85rem; padding: 5px 14px; border-radius: 999px; margin: 0 8px 8px 0; }
 
   /* Projects */
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -83,7 +105,7 @@
   .kartu h3 { font-size: 1.1rem; margin-bottom: 8px; }
   .kartu p { color: var(--teks-2); font-size: .93rem; margin-bottom: 14px; flex: 1; }
   .stack { margin-bottom: 14px; }
-  .kartu a { color: var(--biru); font-weight: 700; text-decoration: none; }
+  .kartu a { display: inline-flex; align-items: center; min-height: 44px; color: var(--biru); font-weight: 700; text-decoration: none; align-self: flex-start; }
   .kartu a:hover { text-decoration: underline; }
 
   /* Contact */
@@ -91,12 +113,12 @@
   .kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
   .kontak-aksi { display: flex; flex-wrap: wrap; gap: 12px; }
   form { background: var(--kartu); border: 1px solid var(--garis); border-radius: 16px; padding: 22px; }
-  label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
-  input, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 10px; font: inherit; background: var(--latar); color: var(--teks); }
-  input:focus, textarea:focus { outline: 2px solid var(--biru); }
+  label { display: block; font-weight: 600; font-size: .95rem; margin-bottom: 6px; color: var(--teks); }
+  input, textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid var(--garis-input); border-radius: 10px; font: inherit; font-size: 1rem; background: var(--latar); color: var(--teks); }
+  input::placeholder, textarea::placeholder { color: var(--teks-2); opacity: .85; }
+  input:focus, textarea:focus { outline: 2px solid var(--biru); outline-offset: 0; border-color: var(--biru); }
   textarea { min-height: 110px; resize: vertical; }
-  .peringatan { color: #dc2626; font-size: .82rem; min-height: 1.2em; margin: 4px 0 10px; }
-  [data-tema="gelap"] .peringatan { color: #f87171; }
+  .peringatan { color: var(--peringatan); font-size: .85rem; font-weight: 500; min-height: 1.2em; margin: 4px 0 10px; }
   footer { text-align: center; padding: 24px; color: var(--teks-2); font-size: .85rem; border-top: 1px solid var(--garis); }
 
   /* Responsif: 1 kolom di HP */
@@ -104,7 +126,21 @@
     .hero-grid, .kontak-grid, .grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 2.1rem; }
     .foto-bingkai { order: -1; max-width: 240px; }
-    .menu a { display: none; }
+    .nav-aksi { gap: 10px; }
+    #tombol-tema { min-height: 44px; padding: 8px 14px; }
+    #tombol-menu { display: inline-flex; }
+    .menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch; gap: 4px;
+      background: var(--latar); border-bottom: 1px solid var(--garis);
+      padding: 12px 20px 16px; box-shadow: 0 12px 24px rgba(15,23,42,.12);
+    }
+    [data-tema="gelap"] .menu { box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+    .menu.terbuka { display: flex; }
+    .menu a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-size: 1rem; color: var(--teks); }
+    .menu a:hover, .menu a:focus-visible { background: var(--latar-2); color: var(--biru); }
+    .tombol { min-height: 48px; }
+    .kontak-aksi .tombol, form .tombol { flex: 1 1 180px; width: 100%; }
     section { padding: 52px 0; }
   }
 </style>
@@ -113,14 +149,17 @@
 
 <header>
   <div class="wadah">
-    <nav>
+    <nav aria-label="Navigasi utama">
       <a class="logo" href="#hero">Rafli.dev</a>
-      <div class="menu">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button id="tombol-tema" type="button" aria-label="Ganti mode tampilan">🌙 Gelap</button>
+      <div class="nav-aksi">
+        <div class="menu" id="menu-nav">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button id="tombol-tema" type="button" aria-label="Ganti mode tampilan" aria-pressed="false">🌙 Gelap</button>
+        <button id="tombol-menu" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="menu-nav">☰</button>
       </div>
     </nav>
   </div>
@@ -138,8 +177,8 @@
     </div>
     <div class="foto-bingkai">
       <!-- Taruh foto kamu di folder yang sama dengan nama foto.jpg -->
-      <img id="foto" src="foto.jpg" alt="Foto Rafli Hossam Athaillah">
-      <span class="inisial" id="inisial" hidden>RH</span>
+      <img id="foto" src="foto.jpg" alt="Rafli Hossam Athaillah, Junior Web Developer">
+      <span class="inisial" id="inisial" role="img" aria-label="Inisial Rafli Hossam Athaillah" hidden>RH</span>
     </div>
   </div>
 </section>
@@ -188,12 +227,12 @@
 
       <form id="form-kontak" novalidate>
         <label for="nama">Nama</label>
-        <input type="text" id="nama" placeholder="Nama Anda">
-        <p class="peringatan" id="peringatan-nama"></p>
+        <input type="text" id="nama" name="nama" autocomplete="name" placeholder="Nama Anda" required aria-required="true" aria-describedby="peringatan-nama">
+        <p class="peringatan" id="peringatan-nama" aria-live="polite"></p>
 
         <label for="pesan">Pesan</label>
-        <textarea id="pesan" placeholder="Tulis pesan Anda"></textarea>
-        <p class="peringatan" id="peringatan-pesan"></p>
+        <textarea id="pesan" name="pesan" placeholder="Tulis pesan Anda" required aria-required="true" aria-describedby="peringatan-pesan"></textarea>
+        <p class="peringatan" id="peringatan-pesan" aria-live="polite"></p>
 
         <button type="submit" class="tombol">Kirim</button>
       </form>
@@ -263,6 +302,44 @@
     document.getElementById("daftar-project").innerHTML = projects.map(renderCard).join("");
   }
 
+  /* ============ MENU MOBILE ============ */
+  const tombolMenu = document.getElementById("tombol-menu");
+  const menuNav = document.getElementById("menu-nav");
+
+  function setMenuTerbuka(terbuka) {
+    menuNav.classList.toggle("terbuka", terbuka);
+    tombolMenu.setAttribute("aria-expanded", String(terbuka));
+    tombolMenu.setAttribute("aria-label", terbuka ? "Tutup menu navigasi" : "Buka menu navigasi");
+    tombolMenu.textContent = terbuka ? "✕" : "☰";
+  }
+
+  tombolMenu.addEventListener("click", () => {
+    setMenuTerbuka(!menuNav.classList.contains("terbuka"));
+  });
+
+  menuNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => setMenuTerbuka(false));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (menuNav.classList.contains("terbuka") && !e.target.closest("header")) {
+      setMenuTerbuka(false);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuNav.classList.contains("terbuka")) {
+      setMenuTerbuka(false);
+      tombolMenu.focus();
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 800 && menuNav.classList.contains("terbuka")) {
+      setMenuTerbuka(false);
+    }
+  });
+
   /* ============ DARK MODE ============ */
   const tombolTema = document.getElementById("tombol-tema");
 
@@ -270,9 +347,13 @@
     if (tema === "gelap") {
       document.documentElement.setAttribute("data-tema", "gelap");
       tombolTema.textContent = "☀️ Terang";
+      tombolTema.setAttribute("aria-pressed", "true");
+      tombolTema.setAttribute("aria-label", "Ganti ke mode terang");
     } else {
       document.documentElement.removeAttribute("data-tema");
       tombolTema.textContent = "🌙 Gelap";
+      tombolTema.setAttribute("aria-pressed", "false");
+      tombolTema.setAttribute("aria-label", "Ganti ke mode gelap");
     }
     try { localStorage.setItem("tema", tema); } catch (e) {}
   }
@@ -297,6 +378,20 @@
   const peringatanNama = document.getElementById("peringatan-nama");
   const peringatanPesan = document.getElementById("peringatan-pesan");
 
+  inputNama.addEventListener("input", () => {
+    if (inputNama.value.trim()) {
+      peringatanNama.textContent = "";
+      inputNama.setAttribute("aria-invalid", "false");
+    }
+  });
+
+  inputPesan.addEventListener("input", () => {
+    if (inputPesan.value.trim()) {
+      peringatanPesan.textContent = "";
+      inputPesan.setAttribute("aria-invalid", "false");
+    }
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -306,7 +401,10 @@
     // 1. Cek kosong
     peringatanNama.textContent = nama ? "" : "Nama wajib diisi.";
     peringatanPesan.textContent = pesan ? "" : "Pesan wajib diisi.";
-    if (!nama || !pesan) return;
+    inputNama.setAttribute("aria-invalid", nama ? "false" : "true");
+    inputPesan.setAttribute("aria-invalid", pesan ? "false" : "true");
+    if (!nama) { inputNama.focus(); return; }
+    if (!pesan) { inputPesan.focus(); return; }
 
     // 2. Susun teks
     const teks = `Halo, saya ${nama}. ${pesan}`;
@@ -315,7 +413,7 @@
     const teksAman = encodeURIComponent(teks);
 
     // 4. Buka WhatsApp di tab baru
-    window.open(`https://wa.me/${NOMOR_WA}?text=${teksAman}`, "_blank", "noopener");
+    window.open(`https://wa.me/${NOMOR_WA}?text=${teksAman}`, "_blank", "noopener,noreferrer");
   });
 
   /* ============ TOMBOL KONTAK, FOTO, MULAI ============ */
@@ -323,10 +421,16 @@
   document.getElementById("tombol-linkedin").href = LINK_LINKEDIN;
 
   // Kalau foto.jpg belum ada, tampilkan inisial
-  document.getElementById("foto").addEventListener("error", function () {
-    this.hidden = true;
-    document.getElementById("inisial").hidden = false;
-  });
+  const foto = document.getElementById("foto");
+  const inisial = document.getElementById("inisial");
+  function tampilkanInisial() {
+    foto.hidden = true;
+    inisial.hidden = false;
+  }
+  foto.addEventListener("error", tampilkanInisial);
+  if (foto.complete && foto.naturalWidth === 0) {
+    tampilkanInisial();
+  }
 
   renderSkills();
   renderProjects();

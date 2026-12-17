@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Katalog Produk Mogu – Koleksi Kecantikan</title>
+<meta name="description" content="Katalog produk kecantikan Mogu. Cari produk, saring berdasarkan merek, cek harga perkiraan dalam Rupiah, dan pesan langsung lewat WhatsApp.">
+<meta property="og:title" content="Katalog Produk Mogu – Koleksi Kecantikan">
+<meta property="og:description" content="Katalog produk kecantikan Mogu dengan pencarian cepat, filter merek, dan pesan langsung via WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-size='28' font-weight='800'%3ERH%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --biru: #1d4ed8;
+    --biru-muda: #dbeafe;
+    --tag-teks: #1d4ed8;
+    --latar: #ffffff;
+    --latar-2: #f3f6fc;
+    --teks: #0f172a;
+    --teks-2: #475569;
+    --garis: #e2e8f0;
+    --garis-input: #78889e;
+    --peringatan: #b91c1c;
+    --kartu: #ffffff;
+    --habis-bg: #fee2e2;
+    --habis-teks: #991b1b;
+  }
+  [data-tema="gelap"] {
+    --biru: #60a5fa;
+    --biru-muda: #1e3a8a;
+    --tag-teks: #bfdbfe;
+    --latar: #0b1220;
+    --latar-2: #111a2e;
+    --teks: #e5edf9;
+    --teks-2: #9fb0c8;
+    --garis: #23314d;
+    --garis-input: #64748b;
+    --peringatan: #f87171;
+    --kartu: #111a2e;
+    --habis-bg: #450a0a;
+    --habis-teks: #fecaca;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--latar);
+    color: var(--teks);
+    line-height: 1.6;
+    transition: background .25s, color .25s;
+  }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--biru);
+    outline-offset: 2px;
+  }
+  .wadah { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--latar);
+    border-bottom: 1px solid var(--garis);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    gap: 12px;
+  }
+  .link-kembali {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    color: var(--biru);
+    text-decoration: none;
+    font-size: .95rem;
+  }
+  .link-kembali:hover { text-decoration: underline; }
+  #tombol-tema {
+    border: 1px solid var(--garis-input);
+    background: var(--latar-2);
+    color: var(--teks);
+    border-radius: 999px;
+    padding: 8px 14px;
+    min-height: 40px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+
+  /* Hero Katalog */
+  .hero-katalog {
+    background: var(--latar-2);
+    padding: 44px 0 36px;
+    border-bottom: 1px solid var(--garis);
+  }
+  .label {
+    display: inline-block;
+    background: var(--biru-muda);
+    color: var(--tag-teks);
+    font-weight: 700;
+    font-size: .8rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero-katalog h1 {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .hero-katalog p {
+    color: var(--teks-2);
+    max-width: 640px;
+  }
+
+  /* Kontrol Pencarian & Filter */
+  .konten-katalog { padding: 36px 0 64px; }
+  .kontrol {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .grup-input label {
+    display: block;
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: 6px;
+    color: var(--teks);
+  }
+  .grup-input input, .grup-input select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--garis-input);
+    border-radius: 10px;
+    font: inherit;
+    font-size: 1rem;
+    background: var(--kartu);
+    color: var(--teks);
+  }
+  .grup-input input::placeholder { color: var(--teks-2); opacity: .85; }
+  .info-jumlah {
+    color: var(--teks-2);
+    font-size: .9rem;
+    margin-bottom: 24px;
+  }
+
+  /* Grid Produk */
+  .grid-produk {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .kartu-produk {
+    background: var(--kartu);
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .kartu-produk:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, .12);
+  }
+  .foto-produk {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--latar-2);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--garis);
+  }
+  .foto-produk img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .foto-fallback {
+    padding: 16px;
+    text-align: center;
+    color: var(--teks-2);
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  .isi-kartu {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+  }
+  .meta-produk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--biru-muda);
+    color: var(--tag-teks);
+    font-weight: 600;
+    font-size: .8rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .kategori-label {
+    font-size: .8rem;
+    color: var(--teks-2);
+    text-transform: capitalize;
+  }
+  .kartu-produk h2 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .harga-box {
+    margin-top: auto;
+  }
+  .harga {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--biru);
+  }
+  .harga-perkiraan {
+    font-size: .8rem;
+    color: var(--teks-2);
+  }
+  .stok-info {
+    font-size: .85rem;
+    color: var(--teks-2);
+    font-weight: 500;
+  }
+  .stok-habis {
+    display: inline-block;
+    background: var(--habis-bg);
+    color: var(--habis-teks);
+    font-size: .8rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tombol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    background: var(--biru);
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: .95rem;
+    text-align: center;
+  }
+  [data-tema="gelap"] .tombol { color: #0b1220; }
+  .tombol:hover { opacity: .9; }
+  .tombol.garis, [data-tema="gelap"] .tombol.garis {
+    width: auto;
+    background: transparent;
+    color: var(--biru);
+    border: 2px solid var(--biru);
+  }
+
+  /* Status Loading, Error, Kosong */
+  .kotak-status {
+    background: var(--latar-2);
+    border: 1px solid var(--garis);
+    border-radius: 16px;
+    padding: 36px 20px;
+    text-align: center;
+  }
+  .kotak-status h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .kotak-status p {
+    color: var(--teks-2);
+    margin-bottom: 18px;
+  }
+  .kotak-status.error h2 { color: var(--peringatan); }
+
+  footer {
+    text-align: center;
+    padding: 24px 20px;
+    color: var(--teks-2);
+    font-size: .85rem;
+    border-top: 1px solid var(--garis);
+  }
+
+  /* Responsif Tablet (768px) -> 2 kolom */
+  @media (max-width: 960px) {
+    .grid-produk { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Responsif HP (< 640px, termasuk 360px) -> 1 kolom */
+  @media (max-width: 640px) {
+    .hero-katalog { padding: 32px 0 28px; }
+    .hero-katalog h1 { font-size: 1.75rem; }
+    .kontrol, .grid-produk { grid-template-columns: 1fr; }
+    #tombol-tema { min-height: 44px; padding: 8px 14px; }
+    .tombol { min-height: 48px; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+
+<script type="text/babel">
+  const { useState, useEffect } = React;
+
+  const API_URL = "https://dummyjson.com/products/category/beauty";
+  const NOMOR_WA = "6283853369584";
+  const KURS_RUPIAH = 16000;
+
+  function getBrand(product) {
+    const merek = product && product.brand ? String(product.brand).trim() : "";
+    return merek || "Tanpa Merek";
+  }
+
+  function formatRupiah(usdPrice) {
+    const nilai = Number(usdPrice);
+    if (!Number.isFinite(nilai)) return "Rp 0";
+    const rupiah = Math.round(nilai * KURS_RUPIAH);
+    return new Intl.NumberFormat("id-ID", {
+      style: "currency",
+      currency: "IDR",
+      maximumFractionDigits: 0
+    }).format(rupiah);
+  }
+
+  function ProductCard({ product }) {
+    const [fotoGagal, setFotoGagal] = useState(false);
+
+    const merek = getBrand(product);
+    const namaProduk = product.title || "Produk Mogu";
+    const stok = typeof product.stock === "number" ? product.stock : 0;
+    const teksPesan = `Halo, saya mau pesan ${namaProduk}. Apakah masih tersedia?`;
+    const linkWa = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teksPesan)}`;
+
+    return (
+      <article className="kartu-produk">
+        <div className="foto-produk">
+          {!product.thumbnail || fotoGagal ? (
+            <div className="foto-fallback" role="img" aria-label={`Foto ${namaProduk} belum tersedia`}>
+              Foto produk belum tersedia
+            </div>
+          ) : (
+            <img
+              src={product.thumbnail}
+              alt={namaProduk}
+              loading="lazy"
+              onError={() => setFotoGagal(true)}
+            />
+          )}
+        </div>
+
+        <div className="isi-kartu">
+          <div className="meta-produk">
+            <span className="tag">{merek}</span>
+            <span className="kategori-label">{product.category || "beauty"}</span>
+          </div>
+
+          <h2>{namaProduk}</h2>
+
+          <div className="harga-box">
+            <p className="harga">{formatRupiah(product.price)}</p>
+            <p className="harga-perkiraan">Harga perkiraan</p>
+          </div>
+
+          {stok > 0 ? (
+            <p className="stok-info">Stok tersedia: {stok}</p>
+          ) : (
+            <p><span className="stok-habis">Stok habis</span></p>
+          )}
+
+          <a
+            className="tombol"
+            href={linkWa}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pesan lewat WhatsApp
+          </a>
+        </div>
+      </article>
+    );
+  }
+
+  function App() {
+    const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
+    const [search, setSearch] = useState("");
+    const [selectedBrand, setSelectedBrand] = useState("");
+    const [reloadCount, setReloadCount] = useState(0);
+    const [tema, setTema] = useState(() => {
+      try {
+        const tersimpan = localStorage.getItem("tema");
+        if (tersimpan === "gelap" || tersimpan === "terang") return tersimpan;
+      } catch (e) {}
+      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        return "gelap";
+      }
+      return "terang";
+    });
+
+    useEffect(() => {
+      if (tema === "gelap") {
+        document.documentElement.setAttribute("data-tema", "gelap");
+      } else {
+        document.documentElement.removeAttribute("data-tema");
+      }
+      try { localStorage.setItem("tema", tema); } catch (e) {}
+    }, [tema]);
+
+    useEffect(() => {
+      const controller = new AbortController();
+
+      async function ambilProduk() {
+        setLoading(true);
+        setError("");
+        try {
+          const res = await fetch(API_URL, { signal: controller.signal });
+          if (!res.ok) {
+            throw new Error(`Status HTTP ${res.status}`);
+          }
+          const data = await res.json();
+          setProducts(Array.isArray(data.products) ? data.products : []);
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            setError("Maaf, produk Mogu gagal dimuat. Periksa koneksi internet Anda lalu coba lagi.");
+          }
+        } finally {
+          if (!controller.signal.aborted) {
+            setLoading(false);
+          }
+        }
+      }
+
+      ambilProduk();
+      return () => controller.abort();
+    }, [reloadCount]);
+
+    const daftarMerek = Array.from(new Set(products.map(getBrand))).sort((a, b) =>
+      a.localeCompare(b, "id")
+    );
+
+    const kataKunci = search.trim().toLowerCase();
+    const produkTersaring = products.filter((product) => {
+      const judul = String(product.title || "").toLowerCase();
+      const cocokNama = judul.includes(kataKunci);
+      const cocokMerek = !selectedBrand || getBrand(product) === selectedBrand;
+      return cocokNama && cocokMerek;
+    });
+
+    function resetFilter() {
+      setSearch("");
+      setSelectedBrand("");
+    }
+
+    return (
+      <>
+        <header>
+          <div className="wadah">
+            <nav aria-label="Navigasi katalog">
+              <a className="link-kembali" href="index.html">← Kembali ke CV</a>
+              <button
+                id="tombol-tema"
+                type="button"
+                aria-pressed={tema === "gelap"}
+                aria-label={tema === "gelap" ? "Ganti ke mode terang" : "Ganti ke mode gelap"}
+                onClick={() => setTema(tema === "gelap" ? "terang" : "gelap")}
+              >
+                {tema === "gelap" ? "☀️ Terang" : "🌙 Gelap"}
+              </button>
+            </nav>
+          </div>
+        </header>
+
+        <section className="hero-katalog">
+          <div className="wadah">
+            <span className="label">Katalog Kecantikan Mogu</span>
+            <h1>Katalog Produk Mogu</h1>
+            <p>
+              Selamat datang pelanggan Mogu! Temukan pilihan produk kecantikan favorit Anda, cari berdasarkan nama atau merek, dan langsung pesan lewat WhatsApp tanpa ribet.
+            </p>
+          </div>
+        </section>
+
+        <main className="wadah konten-katalog">
+          <div className="kontrol">
+            <div className="grup-input">
+              <label htmlFor="cari-produk">Cari nama produk</label>
+              <input
+                id="cari-produk"
+                type="search"
+                placeholder="Contoh: Lipstick, Mascara, Powder..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
+
+            <div className="grup-input">
+              <label htmlFor="filter-merek">Filter merek</label>
+              <select
+                id="filter-merek"
+                value={selectedBrand}
+                onChange={(e) => setSelectedBrand(e.target.value)}
+              >
+                <option value="">Semua Merek</option>
+                {daftarMerek.map((merek) => (
+                  <option key={merek} value={merek}>{merek}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {loading && (
+            <div className="kotak-status" role="status" aria-live="polite">
+              <h2>Produk sedang dimuat...</h2>
+              <p>Mohon tunggu sebentar, kami sedang mengambil daftar produk Mogu.</p>
+            </div>
+          )}
+
+          {!loading && error && (
+            <div className="kotak-status error" role="alert">
+              <h2>Gagal memuat produk</h2>
+              <p>{error}</p>
+              <button
+                type="button"
+                className="tombol garis"
+                onClick={() => setReloadCount((c) => c + 1)}
+              >
+                Coba lagi
+              </button>
+            </div>
+          )}
+
+          {!loading && !error && products.length === 0 && (
+            <div className="kotak-status">
+              <h2>Belum ada produk</h2>
+              <p>Saat ini daftar produk Mogu sedang kosong.</p>
+            </div>
+          )}
+
+          {!loading && !error && products.length > 0 && (
+            <>
+              <p className="info-jumlah">
+                Menampilkan {produkTersaring.length} dari {products.length} produk
+              </p>
+
+              {produkTersaring.length === 0 ? (
+                <div className="kotak-status" role="status">
+                  <h2>Produk tidak ditemukan</h2>
+                  <p>Coba ubah kata kunci pencarian atau pilih merek lainnya.</p>
+                  <button type="button" className="tombol garis" onClick={resetFilter}>
+                    Tampilkan semua produk
+                  </button>
+                </div>
+              ) : (
+                <div className="grid-produk">
+                  {produkTersaring.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </main>
+
+        <footer>© 2026 Mogu · Katalog dibuat oleh Rafli Hossam Athaillah</footer>
+      </>
+    );
+  }
+
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(<App />);
+</script>
+</body>
+</html>

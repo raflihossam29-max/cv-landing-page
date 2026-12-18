@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
@@ -293,19 +293,62 @@
   }
 
   /* ============ PROJECTS: 1 fungsi card ============ */
+  const GITHUB_REPOS_URL = "https://api.github.com/users/raflihossam29-max/repos";
+
+  function escapeHtml(teks) {
+    return String(teks)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function renderCard(project) {
-    const tagStack = project.stack.map(t => `<span class="tag">${t}</span>`).join("");
+    const tagStack = (project.stack || [])
+      .filter(Boolean)
+      .map(t => `<span class="tag">${escapeHtml(t)}</span>`)
+      .join("");
     return `
       <article class="kartu">
-        <h3>${project.judul}</h3>
-        <p>${project.deskripsi}</p>
+        <h3>${escapeHtml(project.judul)}</h3>
+        <p>${escapeHtml(project.deskripsi)}</p>
         <div class="stack">${tagStack}</div>
-        <a href="${project.link}" target="_blank" rel="noopener">Lihat project →</a>
+        <a href="${escapeHtml(project.link)}" target="_blank" rel="noopener">Lihat project →</a>
       </article>`;
   }
 
-  function renderProjects() {
-    document.getElementById("daftar-project").innerHTML = projects.map(renderCard).join("");
+  function tampilkanDaftarProject(daftar) {
+    document.getElementById("daftar-project").innerHTML = daftar.map(renderCard).join("");
+  }
+
+  async function renderProjects() {
+    // Tampilkan data cadangan lebih dulu agar halaman langsung siap
+    tampilkanDaftarProject(projects);
+
+    try {
+      const res = await fetch(GITHUB_REPOS_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const repos = await res.json();
+      if (!Array.isArray(repos) || repos.length === 0) return;
+
+      const dariGitHub = repos
+        .slice()
+        .sort((a, b) => new Date(b.updated_at || 0) - new Date(a.updated_at || 0))
+        .map(repo => ({
+          judul: repo.name || "Tanpa Nama",
+          deskripsi: repo.description ? repo.description : "Repository GitHub publik.",
+          stack: repo.language ? [repo.language] : [],
+          link: repo.html_url || "https://github.com/raflihossam29-max?tab=repositories"
+        }));
+
+      const katalogProject = projects.find(p => p.link === "katalog.html");
+      const gabungan = katalogProject ? [katalogProject, ...dariGitHub] : dariGitHub;
+      tampilkanDaftarProject(gabungan);
+    } catch (err) {
+      // Kalau request gagal, tetap tampilkan array projects yang lama
+      tampilkanDaftarProject(projects);
+    }
   }
 
   /* ============ MENU MOBILE ============ */
